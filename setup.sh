@@ -1,10 +1,20 @@
-pkg install sqlite
+```bash
+#!/data/data/com.termux/files/usr/bin/bash
 
-pip install argon2-cffi
+echo "[+] Updating Termux..."
+pkg update -y && pkg upgrade -y
 
-pkg install python-cryptography
+echo "[+] Installing system packages..."
+pkg install python sqlite clang make cmake pkg-config libffi argon2 python-cryptography -y
 
-# if fails 
-pkg install clang libffi
-pip install -U pip setuptools wheel
-pip install argon2-cffi
+echo "[+] Updating pip tools..."
+python -m pip install -U pip setuptools wheel cffi
+
+echo "[+] Installing Python packages..."
+python -m pip install --no-cache-dir argon2-cffi
+
+echo "[+] Checking installations..."
+python -c "import sqlite3; from argon2 import PasswordHasher; from cryptography.fernet import Fernet; print('All dependencies working!')"
+
+echo "[+] KEYKEEP setup complete!"
+```
