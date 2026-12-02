@@ -1,4 +1,4 @@
-```bash
+
 #!/data/data/com.termux/files/usr/bin/bash
 
 echo "[+] Updating Termux..."
@@ -17,4 +17,5 @@ echo "[+] Checking installations..."
 python -c "import sqlite3; from argon2 import PasswordHasher; from cryptography.fernet import Fernet; print('All dependencies working!')"
 
 echo "[+] KEYKEEP setup complete!"
-```
+
+pip install "qrcode[pil]"

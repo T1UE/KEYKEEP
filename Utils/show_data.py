@@ -19,18 +19,16 @@ def show_credentials():
 
     output = []
 
-    output.append("=" * 65)
     output.append(f"{'SERVICE':<20} {'USERNAME':<20} {'PASSWORD':<20}")
-    output.append("=" * 65)
+    output.append("-" * 60)
 
     for service, username, password in data:
         decoded_pass = cipher.decrypt(password).decode()
-        output.append(f"{service:<20} {username:<20} {decoded_pass:<20}")
-
-    output.append("=" * 65)
+        output.append(
+            f"{service:<20} {username:<20} {decoded_pass:<20}"
+        )
 
     return "\n".join(output)
-show_credentials()
 
 
 

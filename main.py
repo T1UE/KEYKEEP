@@ -1,6 +1,7 @@
 from Utils.master import check_if_exist, master_check
 from Utils.store_data import store_credentials
 from Utils.show_data import show_credentials
+from Utils.recover import generate_recovery_capsule, decode_recovery_capsule, display_recovery_qr
 import subprocess
 
 class KeyKeep:
@@ -13,6 +14,23 @@ class KeyKeep:
             print(response)
         elif user_choice1 == 1:
             pass
+        elif user_choice1 == 2:
+            print("Feature comming soon (report bug)")
+            exit()
+        elif user_choice1 == 3:
+            subprocess.run(["bash", "Utils/third_choice.sh"])
+            user_choice3 = int(input('Choose an option : '))
+            if user_choice3 == 0:
+                res = decode_recovery_capsule()
+                print(res)
+            elif user_choice3 == 1:
+                res = generate_recovery_capsule()
+                print(res)
+                display_recovery_qr(res)
+                exit()
+            else:
+                print("inavlid choice")
+                exit()
         else:
             print("Invalid choice!")
 
