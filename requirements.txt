@@ -1,3 +1,5 @@
 argon2-cffi
 sqlite
 cryptography
+qrcode
+rich

@@ -71,6 +71,10 @@ class KeyKeep:
             subprocess.run(["clear"])
             res = generate_password()
             print(f"[bold][+][bold green]Password Generated (copy this) : [bold white]{res}")
+        elif user_choice2 == 4:
+            exit()
+        elif user_choice2 == 3:
+            subprocess.run(["bash", "start.sh"])
         else:
             subprocess.run(["clear"])
             print("[bold red][!] [bold magenta]Invalid option.")

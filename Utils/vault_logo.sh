@@ -1,3 +1,5 @@
+clear
+
 source Utils/colors.sh
 
 echo -e " ${BLUE}${BOLD}

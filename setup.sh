@@ -18,4 +18,6 @@ python -c "import sqlite3; from argon2 import PasswordHasher; from cryptography.
 
 echo "[+] KEYKEEP setup complete!"
 
-pip install "qrcode[pil]"
+pip install qrcode
+
+pip install rich

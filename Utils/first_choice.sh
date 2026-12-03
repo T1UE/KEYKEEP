@@ -1,7 +1,7 @@
 
 source Utils/colors.sh
 
-sleep 2
+sleep 1
 
 echo -e "
 ${RED}${BOLD}[0] ${YELLOW}${BOLD}SetUp Master password
