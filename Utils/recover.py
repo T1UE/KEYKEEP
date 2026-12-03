@@ -4,6 +4,7 @@ from cryptography.fernet import Fernet
 import sqlite3
 import json
 import base64
+from rich import print
 
 conn = sqlite3.connect("Utils/credentials.db")
 cursor = conn.cursor()
@@ -37,7 +38,8 @@ def generate_recovery_capsule():
 
 def decode_recovery_capsule():
     try:
-        recovery_capsule = input("Recovery Capsule : ")
+        print("[bold green][?] [bold cyan]Recovery Capsule : ", end="")
+        recovery_capsule = input()
         capsule_bytes = recovery_capsule.encode()
         decrypted = cipher.decrypt(capsule_bytes)
         decompressed = zlib.decompress(decrypted)
@@ -60,26 +62,30 @@ import qrcode
 
 def display_recovery_qr(capsule):
 
-    qr = qrcode.QRCode(
-        error_correction=qrcode.constants.ERROR_CORRECT_L,
-        box_size=1,
-        border=2
-    )
+    try:
 
-    qr.add_data(capsule)
-    qr.make(fit=True)
+        qr = qrcode.QRCode(
+            error_correction=qrcode.constants.ERROR_CORRECT_L,
+            box_size=1,
+            border=2
+        )
 
-    print("\n╔══════════════════════════════════╗")
-    print("║         KEYKEEP BACKUP           ║")
-    print("╠══════════════════════════════════╣")
-    print("║                                  ║")
+        qr.add_data(capsule)
+        qr.make(fit=True)
 
-    qr.print_ascii(invert=True)
+        print("\n╔══════════════════════════════════╗")
+        print("║         KEYKEEP BACKUP           ║")
+        print("╠══════════════════════════════════╣")
+        print("║                                  ║")
 
-    print("║                                  ║")
-    print("╠══════════════════════════════════╣")
-    print("║  Status    : Generated           ║")
-    print("║                                  ║")
-    print("║  Scan or screenshot this code.   ║")
-    print("║  Keep it somewhere safe.         ║")
-    print("╚══════════════════════════════════╝")
+        qr.print_ascii(invert=True)
+
+        print("║                                  ║")
+        print("╠══════════════════════════════════╣")
+        print("║  Status    : Generated           ║")
+        print("║  This QR contain Recovery Capsule║")
+        print("║  Scan or screenshot this code.   ║")
+        print("║  Keep it somewhere safe.         ║")
+        print("╚══════════════════════════════════╝")
+    except:
+        print("[bold red][!] [bold green]QR failed to generate, save this recovery capsule : ", capsule)

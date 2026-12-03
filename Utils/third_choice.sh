@@ -1,5 +1,7 @@
+source Utils/colors.sh
+
 clear
 
 echo -e "
-[0] Enter your saved recovery capsule
-[1] Want to generate a recovery capsue, as I want to recover it later"
+${RED}${BOLD}[0] ${YELLOW}${BOLD}Enter your saved recovery capsule
+${RED}${BOLD}[1] ${YELLOW}${BOLD}Want To Generate a Recovery Capsue, AS I Want To RECOVER My Account Later${RESET}"
