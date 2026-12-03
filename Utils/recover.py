@@ -58,12 +58,10 @@ def decode_recovery_capsule():
     except:
         return "Invalid capsule/ cannot restore" 
 
+
 import qrcode
-
 def display_recovery_qr(capsule):
-
     try:
-
         qr = qrcode.QRCode(
             error_correction=qrcode.constants.ERROR_CORRECT_L,
             box_size=1,
@@ -87,5 +85,7 @@ def display_recovery_qr(capsule):
         print("║  Scan or screenshot this code.   ║")
         print("║  Keep it somewhere safe.         ║")
         print("╚══════════════════════════════════╝")
+
+        print("[bold red][+] [bold cyan]OR copy this and save somewhere : ", capsule)
     except:
         print("[bold red][!] [bold green]QR failed to generate, save this recovery capsule : ", capsule)
